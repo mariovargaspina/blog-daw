@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Blog de DAW</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="application/rss+xml"
+        title="Mi Blog de DAW"
+        href="https://mariovargaspina.github.io/blog-daw/feed.xml" />
+</head>
+<body>
+ 
+  <h1>Mi Blog de DAW</h1>
+ 
+  <p>
+    RSS (Really Simple Syndication) es un formato basado en XML que permite a
+    una web publicar sus novedades en un archivo con título, enlace, fecha y
+    resumen de cada noticia. Un agregador como Inoreader o Feedly lee ese
+    archivo y te muestra todo en un solo sitio.
+  </p>
+  <p>
+    Suscribirte te ahorra tiempo: recibes las noticias nuevas automáticamente,
+    sin tener que visitar cada web una por una.
+  </p>
+ 
+  <a class="suscribir" href="https://mariovargaspina.github.io/blog-daw/feed.xml">
+    <svg width="32" height="32" viewBox="0 0 64 64" role="img" aria-label="Icono RSS">
+      <rect width="64" height="64" rx="12" fill="#ee802f"/>
+      <circle cx="18" cy="46" r="5" fill="#fff"/>
+      <path d="M13 30a21 21 0 0 1 21 21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <path d="M13 14a37 37 0 0 1 37 37" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <span>Suscríbete por RSS</span>
+  </a>
+ 
+  <h2>Últimas noticias</h2>
+  <div id="contenedor-noticias">
+    <p>Cargando noticias…</p>
+  </div>
+ 
+  <script>
+    // 1) Pedimos el archivo feed.xml (petición HTTP)
+    fetch('feed.xml')
+      .then(function (respuesta) {
+        if (!respuesta.ok) {
+          throw new Error('No se pudo cargar feed.xml');
+        }
+        return respuesta.text(); // 2) Lo convertimos a texto
+      })
+      .then(function (texto) {
+        // 3) DOMParser convierte el texto XML en un documento que podemos recorrer
+        var xml = new DOMParser().parseFromString(texto, 'application/xml');
+        var contenedor = document.getElementById('contenedor-noticias');
+        contenedor.textContent = '';
+ 
+        // 4) Cada noticia del feed está dentro de una etiqueta <item>
+        var items = xml.querySelectorAll('item');
+        items.forEach(function (item) {
+          var titulo = item.querySelector('title').textContent;
+          var enlace = item.querySelector('link').textContent;
+          var fecha = item.querySelector('pubDate').textContent;
+          var resumen = item.querySelector('description').textContent;
+ 
+          // 5) Creamos el HTML de cada noticia y lo añadimos a la página
+          var articulo = document.createElement('article');
+          articulo.className = 'noticia';
+ 
+          var h3 = document.createElement('h3');
+          var a = document.createElement('a');
+          a.href = enlace;
+          a.textContent = titulo;
+          h3.appendChild(a);
+ 
+          var time = document.createElement('time');
+          time.textContent = new Date(fecha).toLocaleString('es-ES', {
+            dateStyle: 'long',
+            timeStyle: 'short'
+          });
+ 
+          var p = document.createElement('p');
+          p.textContent = resumen;
+ 
+          articulo.appendChild(h3);
+          articulo.appendChild(time);
+          articulo.appendChild(p);
+          contenedor.appendChild(articulo);
+        });
+      })
+      .catch(function (error) {
+        // Si algo falla, se muestra un mensaje en lugar de dejar la zona vacía
+        document.getElementById('contenedor-noticias').textContent =
+          'No se pudieron cargar las noticias. Inténtalo de nuevo más tarde.';
+        console.error(error);
+      });
+  </script>
+ 
+</body>
+</html>
+ 
