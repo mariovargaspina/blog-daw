@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Mi Blog de DAW</title>
+    <link>https://mariovargaspina.github.io/blog-daw/</link>
+    <description>Noticias sobre desarrollo web y lenguajes de marcas</description>
+    <item>
+      <title>MDN cumple 20 años</title>
+      <link>https://developer.mozilla.org/en-US/blog/mdn-turns-20/</link>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0100</pubDate>
+      <description>Repaso a la historia de MDN, el recurso de referencia para desarrolladores web.</description>
+      <guid>https://developer.mozilla.org/en-US/blog/mdn-turns-20/</guid>
+    </item>
+    <item>
+      <title>Nueva sección Learn Web Development en MDN</title>
+      <link>https://developer.mozilla.org/en-US/blog/curriculum-learn-web-development/</link>
+      <pubDate>Wed, 02 Dec 2026 13:00:00 +0100</pubDate>
+      <description>MDN une su Curriculum y su sección Learn para aprender desarrollo web de forma estructurada.</description>
+      <guid>https://developer.mozilla.org/en-US/blog/curriculum-learn-web-development/</guid>
+    </item>
+  </channel>
+</rss>
