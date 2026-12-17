@@ -3,7 +3,7 @@
   --texto: #1f2933;
   --apagado: #52606d;
   --borde: #d9dee3;
-  --enlace: #0b5cad;
+  --enlace: blue;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,6 +28,9 @@ body {
 
 h1, h2 {
   font-family: system-ui, sans-serif;
+  background-color: black;
+  text-align: center;
+  color: white;
   line-height: 1.25;
 }
 
@@ -57,7 +60,13 @@ a {
 
 .noticia h3 {
   margin: 0 0 0.25rem;
+  background-color: black;
+  text-align: center;
   font-family: system-ui, sans-serif;
+}
+
+.noticia h3 a:hover {
+  color: red;
 }
 
 .noticia time {
@@ -67,4 +76,12 @@ a {
 
 .noticia p {
   margin: 0.4rem 0 0;
+}
+
+span a {
+  color: blue;
+}
+
+span a:hover {
+  color: red;
 }
